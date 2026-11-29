@@ -31,8 +31,8 @@ header{
   top:0;
   z-index:100;
 }
-.logo{display:flex;flex-direction:column;font-weight:700;font-size:14px;letter-spacing:.05em;}
-.logo small{font-size:10px;color:var(--gold);letter-spacing:.15em;}
+.logo{display:block;line-height:0;}
+.logo img{height:28px;width:auto;}
 nav{display:flex;align-items:center;gap:22px;font-size:13px;flex-wrap:wrap;}
 nav a{opacity:.9;white-space:nowrap;}
 nav a:hover,nav a.active{opacity:1;color:var(--gold);}
@@ -43,7 +43,7 @@ nav a:hover,nav a.active{opacity:1;color:var(--gold);}
 .hero{
   position:relative;
   min-height:340px;
-  background:#2a2a2a url('/img/hero-studio.jpg') center/cover no-repeat;
+  background:#2a2a2a url('/img/zentai-2.jpg') center/cover no-repeat;
   display:flex;
   flex-direction:column;
   align-items:center;
@@ -52,7 +52,7 @@ nav a:hover,nav a.active{opacity:1;color:var(--gold);}
   color:#fff;
   padding:60px 24px;
 }
-.hero::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.35);}
+.hero::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.5);}
 .hero > *{position:relative;z-index:1;}
 .hero .eyebrow{color:var(--gold);letter-spacing:.15em;font-size:13px;margin-bottom:10px;}
 .hero h1{font-size:26px;line-height:1.6;}
@@ -158,7 +158,6 @@ table.equip-table th{width:110px;background:#eee4c8;}
 .carousel{position:relative;overflow:hidden;background:#111;}
 .carousel-track{display:flex;transition:transform .5s ease;}
 .carousel-slide{flex:0 0 100%;}
-.carousel-slide img{width:100%;height:420px;object-fit:contain;background:#111;}
 .carousel-controls{display:flex;justify-content:center;gap:14px;padding:16px 0;background:#111;}
 .carousel-controls button{
   width:40px;height:40px;border-radius:50%;
@@ -222,10 +221,32 @@ footer .access{color:#b8b0a0;line-height:2;}
   .feature img{width:100%;height:180px;}
   ol.terms-list > li{font-size:14px;}
   .hero h1{font-size:20px;}
-  .carousel-slide img{height:260px;}
   footer{padding:36px 16px 28px;}
   footer .footer-body{flex-direction:column;}
   footer .footer-map{flex:none;width:100%;border:1px solid var(--gold-deep);}
   footer .footer-map iframe{min-height:220px;}
   footer .footer-info{flex:none;width:100%;padding:20px 8px;}
+}
+
+/* ---------- 画像まわり(追加) ---------- */
+.feature img.thumb-table{object-fit:cover;object-position:left top;}
+.photo-row{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;}
+.photo-row img{height:260px;width:auto;max-width:100%;}
+.carousel-slide{display:flex;flex-direction:column;align-items:center;justify-content:center;height:460px;background:#111;}
+.carousel-slide img{width:auto;height:auto;max-width:100%;max-height:400px;object-fit:contain;}
+.carousel-caption{color:#e8e2d2;font-size:13px;padding:10px 12px 0;text-align:center;}
+.equip-table .thumbs{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;}
+.equip-table .thumbs img{height:72px;width:auto;border:1px solid var(--line);}
+
+/* ---------- 料金表の色分け(旧サイトの配色に合わせる) ---------- */
+table.price-table td.c-am{background:#e3efd6;}
+table.price-table td.c-pm{background:#f7dcd8;}
+table.price-table td.c-ev{background:#e6dcec;}
+table.price-table td.c-night{background:#dbe3ec;font-weight:700;}
+table.price-table td .sub{display:block;font-size:11px;color:#666;font-weight:400;}
+
+@media (max-width:760px){
+  .carousel-slide{height:320px;}
+  .carousel-slide img{max-height:260px;}
+  .photo-row img{height:200px;}
 }
