@@ -251,3 +251,12 @@ table.price-table td .sub{display:block;font-size:11px;color:#666;font-weight:40
   .carousel-slide img{max-height:260px;}
   .photo-row img{height:200px;}
 }
+
+/* ---------- トップ: 画像のみのヒーロー ---------- */
+.hero.hero-image{
+  width:100%;min-height:0;padding:0;
+  aspect-ratio:740/352;max-height:520px;
+  background:#1a1a1a url('/img/kitazawa-0.jpg') center/cover no-repeat;
+}
+.hero.hero-image::after{display:none;}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
